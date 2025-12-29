@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator">
+        <h1> ✨ Calculator ✨</h1>
+        <form method="POST" id="calcForm">
+            <input type="text" id="expression" name="expression" value="{{ expression }}" readonly>
+
+            <div class="buttons">
+                <button type="button" onclick="appendValue('7')">7</button>
+                <button type="button" onclick="appendValue('8')">8</button>
+                <button type="button" onclick="appendValue('9')">9</button>
+                <button type="button" onclick="appendValue('/')">/</button>
+
+                <button type="button" onclick="appendValue('4')">4</button>
+                <button type="button" onclick="appendValue('5')">5</button>
+                <button type="button" onclick="appendValue('6')">6</button>
+                <button type="button" onclick="appendValue('*')">*</button>
+
+                <button type="button" onclick="appendValue('1')">1</button>
+                <button type="button" onclick="appendValue('2')">2</button>
+                <button type="button" onclick="appendValue('3')">3</button>
+                <button type="button" onclick="appendValue('-')">-</button>
+
+                <button type="button" onclick="appendValue('0')">0</button>
+                <button type="button" onclick="appendValue('.')">.</button>
+                <button type="submit">=</button>
+                <button type="button" onclick="appendValue('+')">+</button>
+
+                <button type="button" onclick="clearInput()">C</button>
+                <button type="button" onclick="deleteLast()">DEL</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <strong>Result:</strong> {{ result }}
+        </div>
+        {% endif %}
+
+        {% if history %}
+        <div class="history">
+            <h3>Calculation History</h3>
+            <ul>
+                {% for item in history %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <a href="{{ url_for('clear_history') }}" class="clear-btn">Clear History</a>
+        </div>
+        {% endif %}
+    </div>
+
+<script>
+function appendValue(val){
+    document.getElementById('expression').value += val;
+}
+function clearInput(){
+    document.getElementById('expression').value = '';
+}
+function deleteLast(){
+    let exp = document.getElementById('expression').value;
+    document.getElementById('expression').value = exp.slice(0,-1);
+}
+</script>
+</body>
+</html>
